@@ -1,23 +1,33 @@
 import type { ITask } from "../types/task";
+import EmptyState from "./EmptyState";
+import LoadingSpinner from "./LoadingSpinner";
 import TaskCard from "./TaskCard";
 
 interface TaskListProps {
   tasks: ITask[];
   loading: boolean;
+  actionLoadingId: string | null;
   onToggle: (id: string) => Promise<void>;
   onDelete: (id: string) => Promise<void>;
 }
 
-const TaskList = ({ tasks, loading, onToggle, onDelete }: TaskListProps) => {
+const TaskList = ({
+  tasks,
+  loading,
+  actionLoadingId,
+  onToggle,
+  onDelete,
+}: TaskListProps) => {
   if (loading) {
-    return <p className="text-slate-500">Loading tasks...</p>;
+    return <LoadingSpinner text="Loading tasks..." />;
   }
 
   if (!tasks.length) {
     return (
-      <div className="rounded-3xl border border-dashed border-yellow-300 bg-yellow-50 p-8 text-center text-slate-500">
-        No tasks found.
-      </div>
+      <EmptyState
+        title="No tasks yet"
+        description="Create your first task and start tracking its progress."
+      />
     );
   }
 
@@ -27,6 +37,7 @@ const TaskList = ({ tasks, loading, onToggle, onDelete }: TaskListProps) => {
         <TaskCard
           key={task._id}
           task={task}
+          actionLoadingId={actionLoadingId}
           onToggle={onToggle}
           onDelete={onDelete}
         />

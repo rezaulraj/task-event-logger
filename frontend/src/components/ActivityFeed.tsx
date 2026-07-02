@@ -1,4 +1,7 @@
 import type { IActivityLog } from "../types/activityLog";
+import { formatTimeAgo } from "../utils/formatTime";
+import EmptyState from "./EmptyState";
+import LoadingSpinner from "./LoadingSpinner";
 
 interface ActivityFeedProps {
   logs: IActivityLog[];
@@ -7,20 +10,21 @@ interface ActivityFeedProps {
 
 const ActivityFeed = ({ logs, loading }: ActivityFeedProps) => {
   return (
-    <aside className="rounded-[28px] border border-yellow-200 bg-white p-5 shadow-sm">
+    <aside className="rounded-[28px] border border-yellow-200 bg-white p-4 shadow-sm sm:p-5 lg:sticky lg:top-6">
       <div className="mb-5">
         <h2 className="text-2xl font-black">Live Activity</h2>
         <p className="text-sm text-slate-500">Latest actions appear first</p>
       </div>
 
       {loading ? (
-        <p className="text-slate-500">Loading activity logs...</p>
+        <LoadingSpinner text="Loading activity logs..." />
       ) : !logs.length ? (
-        <div className="rounded-3xl border border-dashed border-yellow-300 bg-yellow-50 p-6 text-center text-slate-500">
-          No activity logs yet.
-        </div>
+        <EmptyState
+          title="No activity yet"
+          description="Activity logs will appear here after you update task status."
+        />
       ) : (
-        <div className="grid gap-3">
+        <div className="grid max-h-[620px] gap-3 overflow-y-auto pr-1">
           {logs.map((log) => (
             <div
               key={log._id}
@@ -30,8 +34,8 @@ const ActivityFeed = ({ logs, loading }: ActivityFeedProps) => {
                 {log.activity}
               </p>
 
-              <small className="mt-2 block text-xs text-slate-500">
-                {new Date(log.createdAt).toLocaleString()}
+              <small className="mt-2 block text-xs font-semibold text-slate-500">
+                {formatTimeAgo(log.createdAt)}
               </small>
             </div>
           ))}
