@@ -4,7 +4,7 @@ export const connectTestDB = async () => {
   const testUri = process.env.MONGO_URI_TEST;
 
   if (!testUri) {
-    throw new Error("MONGO_URI_TEST is missing in .env.test");
+    throw new Error("MONGO_URI_TEST is missing");
   }
 
   await mongoose.connect(testUri);
