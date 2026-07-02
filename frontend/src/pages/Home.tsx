@@ -50,7 +50,7 @@ const Home = () => {
       <section className="mx-auto max-w-6xl">
         <div className="mb-6 rounded-[24px] border border-yellow-200 bg-white p-5 shadow-sm sm:mb-8 sm:rounded-[28px] sm:p-8">
           <p className="mb-3 inline-flex rounded-full bg-yellow-100 px-4 py-1 text-xs font-semibold text-yellow-700 sm:text-sm">
-            MERN Task Logger
+            Task Logger
           </p>
 
           <h1 className="text-3xl font-black tracking-tight sm:text-4xl md:text-5xl">
