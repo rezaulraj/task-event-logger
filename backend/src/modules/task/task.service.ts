@@ -24,6 +24,7 @@ const getSingleTask = async (id: string) => {
   return result;
 };
 
+// update task status and create activity log
 const toggleTaskStatus = async (id: string) => {
   const task = await Task.findById(id);
 
